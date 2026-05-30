@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:      #0B0B0F;
+  --surface: #111118;
+  --border:  #1E1E2A;
+  --amber:   #F5A623;
+  --danger:  #E8454A;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: #F0EFE8;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scanline overlay for depth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2A2A3A; border-radius: 4px; }
+
+/* Utility classes */
+.font-display { font-family: 'DM Serif Display', Georgia, serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+/* Score bar animation */
+.score-bar-fill {
+  animation: scoreFill 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes scoreFill {
+  from { width: 0%; }
+  to   { width: var(--score-width, 34%); }
+}
+
+/* Card hover glow */
+.card-hover {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  border-color: rgba(245, 166, 35, 0.3);
+  box-shadow: 0 0 24px rgba(245, 166, 35, 0.06);
+}
+
+/* Danger card hover */
+.card-danger-hover:hover {
+  border-color: rgba(232, 69, 74, 0.3);
+  box-shadow: 0 0 24px rgba(232, 69, 74, 0.06);
+}
+
+/* Number counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-up {
+  animation: countUp 0.4s ease forwards;
+}
